@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<head>
+  <meta charset="UTF-8">
+  <title>Incident Status | CRMM Portal</title>
+  <link rel="stylesheet" href="incidentStyle.css">
+  <style>
+    #incidentTable {
+      table-layout: auto;
+      width: 100%;
+    }
+    td:nth-child(1),
+    th:nth-child(1),
+    td:nth-child(2),
+    th:nth-child(2) {
+      min-width: 180px !important;
+      white-space: nowrap;
+      overflow: visible;
+    }
+    td:nth-child(1) input,
+    td:nth-child(2) select {
+      font-family: monospace;
+      font-size: 14px;
+      width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    /* 🔹 Filters layout */
+    .filter-container {
+      display: flex;
+      gap: 15px;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .filter-container label {
+      font-weight: 600;
+      color: #2b3a67;
+    }
+    .filter-container select {
+      min-width: 180px;
+    }
+  </style>
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:_dlc_DocId msdt:dt="string">3HF6RZQYF7M2-592546035-420</mso:_dlc_DocId>
+<mso:_dlc_DocIdItemGuid msdt:dt="string">ba18119e-b8e7-4fa0-b719-788fec69b6d9</mso:_dlc_DocIdItemGuid>
+<mso:_dlc_DocIdUrl msdt:dt="string">https://unicef.sharepoint.com/teams/BGD-CPConf/_layouts/15/DocIdRedir.aspx?ID=3HF6RZQYF7M2-592546035-420, 3HF6RZQYF7M2-592546035-420</mso:_dlc_DocIdUrl>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head>
+
+<body>
+  <header class="header">
+    <div class="user-info">
+      <span id="userInfo"></span>
+    </div>
+    <button id="logoutBtn" type="button">Logout</button>
+  </header>
+
+  <main>
+    <h2>Incident Status</h2>
+
+    <!-- 🔹 Filter section (visible based on user role) -->
+    <div class="filter-container" id="filterContainer" style="display: none;">
+      <div id="orgFilterGroup" style="display: none;">
+        <label for="organisationFilter">Organisation:</label>
+        <select id="organisationFilter">
+          <option value="">All</option>
+        </select>
+      </div>
+
+      <div id="userFilterGroup" style="display: none;">
+        <label for="userFilter">User:</label>
+        <select id="userFilter">
+          <option value="">All</option>
+        </select>
+      </div>
+
+      <button id="applyFilterBtn" type="button">Apply Filter</button>
+    </div>
+
+    <form id="incidentForm">
+      <table id="incidentTable">
+        <thead>
+          <tr>
+            <th>case_id</th>
+            <th>user_id</th>
+            <th>organisation</th>
+            <th>Survivor(s) under 18?</th>
+            <th>At least one of the eight serious child rights violations?</th>
+            <th>Armed group involved?</th>
+            <th>Incident remarks</th>
+            <th>Verification status</th>
+            <th>Verification remarks</th>
+          </tr>
+        </thead>
+        <tbody id="incidentBody"></tbody>
+      </table>
+
+      <!-- ✅ Removed the Add Row button and wrapper -->
+
+      <button type="submit" id="submitBtn">Submit</button>
+      <p id="message"></p>
+    </form>
+  </main>
+
+  <script type="module" src="incident.js"></script>
+</body>
+</html>
